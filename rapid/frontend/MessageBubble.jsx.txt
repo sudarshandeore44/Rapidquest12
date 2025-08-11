@@ -1,0 +1,13 @@
+export default function MessageBubble({ msg, isMine }) {
+  return (
+    <div className={`flex ${isMine ? 'justify-end' : 'justify-start'} mb-2`}>
+      <div className={`${isMine ? 'bg-green-500 text-white' : 'bg-white text-black'} max-w-[70%] p-3 rounded-lg`}>
+        <div className="whitespace-pre-wrap">{msg.text}</div>
+        <div className="text-xs mt-1 text-gray-200 flex justify-end items-center">
+          <span className="mr-2">{new Date(msg.timestamp).toLocaleTimeString()}</span>
+          {isMine && <span className="ml-1">{msg.status}</span>}
+        </div>
+      </div>
+    </div>
+  );
+}
